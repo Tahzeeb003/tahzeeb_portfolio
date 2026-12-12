@@ -12,7 +12,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--cardtint:#1a2641;--title:#8fb4ff;--bg:#0e1522;--surface:#162033;--ink:#eef2f8;--muted:#9fadc4;--line:#27334a;--accent:#3cc4cb;--accent-ink:#06222a;--chip:#173340}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
 a{color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -27,15 +27,15 @@ header.scrolled nav a,header.scrolled nav a:not(.logo):hover{color:var(--accent-
 header.scrolled .theme{border-color:var(--accent-ink);color:var(--accent-ink)}
 .theme:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding:72px 0 48px}
-.hero p.hi{margin:0;color:var(--muted);font-size:1.1rem}
-h1{font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.02;margin:6px 0 16px;font-weight:800;letter-spacing:-.02em}
-.role{font-size:1.15rem;font-weight:600;color:var(--accent);margin:0 0 14px}
-.lead{color:var(--muted);max-width:52ch;margin:0 0 24px}
+.hero p.hi{margin:8px 0 4px;font-size:.875rem;font-weight:600}
+h1{font-size:1.875rem;line-height:1.1;margin:0 0 8px;font-weight:800;color:var(--title)}
+@media(min-width:761px){.hero p.hi{font-size:1.25rem;margin:0 0 4px}h1{font-size:3rem;margin-bottom:16px}.lead{font-size:1rem}}
+.lead{color:var(--muted);font-size:.75rem;max-width:52ch;margin:0 0 24px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-block;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;border:1.5px solid var(--accent)}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.avatar{object-fit:cover;aspect-ratio:1;max-width:260px;width:100%;margin:0 auto;border-radius:50%;background:var(--chip);border:2px solid var(--line);display:grid;place-items:center;font-size:5.5rem;font-weight:800;color:var(--accent)}
+.avatar{object-fit:cover;aspect-ratio:1;max-width:260px;width:100%;margin:0 auto;border-radius:50%;background:var(--chip);border:2px solid var(--line)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:24px}
 .stat{padding:22px 18px;text-align:center;border-left:1px solid var(--line)}
 .stat:first-child{border-left:0}
@@ -56,15 +56,6 @@ h2{font-size:1.8rem;margin:0 0 24px;letter-spacing:-.01em}
 .job .org{color:var(--accent);font-weight:600;margin:2px 0 10px}
 ul{margin:0;padding-left:20px}
 li{margin:4px 0}
-.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-details.proj{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
-details.proj summary{cursor:pointer;list-style:none}
-details.proj summary::-webkit-details-marker{display:none}
-details.proj h3{margin:0 0 4px;font-size:1.1rem}
-.platform{color:var(--muted);font-size:.9rem;margin:0 0 12px}
-.more{display:inline-block;margin-top:14px;color:var(--accent);font-weight:600;font-size:.92rem}
-details[open] .more{display:none}
-details.proj ul{margin-top:14px;color:var(--muted);font-size:.95rem}
 .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .edu div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
 .edu b{display:block}
@@ -101,18 +92,26 @@ footer p{color:var(--muted);margin:0 0 18px}
 @media(prefers-reduced-motion:reduce){.pcard,.group,.job,.chip,.tag,.art,.edu div{transition:none}.pcard:hover,.pcard:hover .art,.group:hover,.job:hover,.edu div:hover,.chip:hover,.tag:hover{transform:none}}
 @media(max-width:760px){.pcard{grid-template-columns:1fr;padding:22px}.art{order:-1;max-width:160px;justify-self:start}}
 @media(max-width:760px){
-.hero{grid-template-columns:1fr;padding-top:40px}
-.avatar{max-width:180px;font-size:3.6rem;order:-1;margin:0}
+.hero{grid-template-columns:1fr;padding-top:40px;text-align:center;gap:20px}
+.hero .lead{margin-left:auto;margin-right:auto}
+.hero .btns{justify-content:center}
+.avatar{max-width:150px;order:-1;margin:0 auto}
 .stats{grid-template-columns:1fr 1fr}
 .stat:nth-child(3){border-left:0}
 .stat:nth-child(n+3){border-top:1px solid var(--line)}
-nav{gap:14px}
+html{scroll-padding-top:100px}
+nav{flex-wrap:wrap;height:auto;padding:8px 0;gap:4px 12px}
+nav .logo{white-space:nowrap;order:1}
+nav .theme{order:2}
+nav::after{content:"";order:2;flex-basis:100%;height:0}
+nav a:not(.logo){order:3;font-size:.88rem}
+nav a[href*="linkedin"]{display:none}
+nav a:not(.logo):not([href*="linkedin"]){flex:1;text-align:center;padding:4px 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="art" viewBox="0 0 200 160"><rect x="22" y="30" width="150" height="104" rx="10" fill="var(--a2)"/><rect x="34" y="20" width="150" height="104" rx="10" fill="var(--a1)"/><circle cx="48" cy="34" r="3" fill="#fff" opacity=".8"/><circle cx="58" cy="34" r="3" fill="#fff" opacity=".8"/><circle cx="68" cy="34" r="3" fill="#fff" opacity=".8"/><rect x="48" y="50" width="92" height="7" rx="3.5" fill="#e9f56b"/><rect x="48" y="66" width="52" height="7" rx="3.5" fill="#8ff0a4"/><rect x="108" y="66" width="40" height="7" rx="3.5" fill="#e9f56b"/><rect x="48" y="82" width="76" height="7" rx="3.5" fill="#e9f56b"/><rect x="48" y="98" width="30" height="7" rx="3.5" fill="#8ff0a4"/></symbol></svg>
 <header>
 <div class="wrap"><nav>
 <a class="logo" href="#top">Tahzeeb Anwar</a>
@@ -128,11 +127,9 @@ nav{gap:14px}
 <main class="wrap" id="top">
 <div class="hero">
 <div>
-<!-- <div class="md:max-w-[600px] text-center md:text-left">…</div> -->
 <p class="hi">Hi, my name is</p>
 <h1>Tahzeeb Anwar</h1>
-<p class="lead">I test desktop, Android and web applications, including a government school website, and report bugs clearly so teams ship with fewer surprises. Manual and API testing are my core work.
-</p>
+<p class="lead">I test desktop, Android and web applications, including a government school website, and report bugs clearly so teams ship with fewer surprises. Manual and API testing are my core work.</p>
 <div class="btns">
 <a class="btn primary" href="#projects">See my projects</a>
 <a class="btn" href="mailto:tahzeeb051@gmail.com">Email me</a>
@@ -196,6 +193,7 @@ nav{gap:14px}
 <section id="projects">
 <h2>Projects</h2>
 <div class="plist">
+
 <article class="pcard h1">
 <div class="ptext">
 <h3>Takshashila Vidyapith School Website</h3><p class="platform">Freelance Manual Tester | Client: Codbos Software Pvt Ltd | 2 months</p>
@@ -205,6 +203,7 @@ nav{gap:14px}
 </div>
 <svg class="art" viewBox="0 0 200 160" role="img" aria-label="School website with five user roles"><rect x="16" y="12" width="168" height="120" rx="10" fill="var(--a1)"/><rect x="22" y="24" width="156" height="102" rx="5" fill="#fff"/><circle cx="28" cy="18" r="2.5" fill="#fff" opacity=".8"/><circle cx="37" cy="18" r="2.5" fill="#fff" opacity=".8"/><path d="M68 58 L100 36 L132 58 z" fill="var(--a1)"/><rect x="72" y="58" width="56" height="4" fill="var(--a1)"/><rect x="78" y="62" width="6" height="24" fill="#c3cbda"/><rect x="92" y="62" width="6" height="24" fill="#c3cbda"/><rect x="106" y="62" width="6" height="24" fill="#c3cbda"/><rect x="118" y="62" width="6" height="24" fill="#c3cbda"/><rect x="70" y="86" width="60" height="5" rx="2" fill="var(--a1)"/><path d="M100 36 v-9 l10 3 l-10 3" fill="var(--a2)"/><circle cx="44" cy="108" r="7" fill="var(--a2)"/><circle cx="72" cy="108" r="7" fill="var(--a1)"/><circle cx="100" cy="108" r="7" fill="#e9f56b"/><circle cx="128" cy="108" r="7" fill="var(--a2)"/><circle cx="156" cy="108" r="7" fill="var(--a1)"/><circle cx="168" cy="140" r="15" fill="var(--a2)"/><rect x="161" y="139" width="14" height="11" rx="2" fill="#fff"/><path d="M164 139 v-4 a4 4 0 0 1 8 0 v4" stroke="#fff" stroke-width="2" fill="none"/></svg>
 </article>
+
 <article class="pcard h0">
 <div class="ptext">
 <h3>Restaurant Management System</h3><p class="platform">Android APK</p>
@@ -214,6 +213,7 @@ nav{gap:14px}
 </div>
 <svg class="art" viewBox="0 0 200 160" role="img" aria-label="Restaurant app with menu items and bill"><rect x="62" y="8" width="76" height="144" rx="12" fill="var(--a1)"/><rect x="68" y="18" width="64" height="124" rx="6" fill="#fff"/><rect x="74" y="26" width="52" height="8" rx="4" fill="var(--a2)"/><rect x="74" y="42" width="52" height="16" rx="4" fill="#e6eaf2"/><circle cx="82" cy="50" r="5" fill="var(--a2)"/><rect x="92" y="46" width="26" height="3" rx="1.5" fill="#9aa6bb"/><rect x="92" y="52" width="14" height="3" rx="1.5" fill="#c3cbda"/><rect x="74" y="62" width="52" height="16" rx="4" fill="#e6eaf2"/><circle cx="82" cy="70" r="5" fill="var(--a2)"/><rect x="92" y="66" width="26" height="3" rx="1.5" fill="#9aa6bb"/><rect x="92" y="72" width="14" height="3" rx="1.5" fill="#c3cbda"/><rect x="74" y="82" width="52" height="16" rx="4" fill="#e6eaf2"/><circle cx="82" cy="90" r="5" fill="var(--a2)"/><rect x="92" y="86" width="26" height="3" rx="1.5" fill="#9aa6bb"/><rect x="92" y="92" width="14" height="3" rx="1.5" fill="#c3cbda"/><rect x="74" y="104" width="52" height="1" fill="#c3cbda"/><text x="74" y="118" font-size="8" fill="#14213d" font-family="sans-serif">GST + Total</text><rect x="74" y="124" width="52" height="12" rx="6" fill="var(--a1)"/><rect x="12" y="46" width="46" height="60" rx="6" fill="var(--a2)"/><rect x="19" y="56" width="32" height="4" rx="2" fill="#fff"/><rect x="19" y="66" width="24" height="3" rx="1.5" fill="#fff" opacity=".7"/><rect x="19" y="74" width="28" height="3" rx="1.5" fill="#fff" opacity=".7"/><rect x="19" y="82" width="20" height="3" rx="1.5" fill="#fff" opacity=".7"/><rect x="19" y="92" width="32" height="6" rx="3" fill="#fff"/></svg>
 </article>
+
 <article class="pcard h1">
 <div class="ptext">
 <h3>QK Bills</h3><p class="platform">Desktop billing application</p>
@@ -223,6 +223,7 @@ nav{gap:14px}
 </div>
 <svg class="art" viewBox="0 0 200 160" role="img" aria-label="Desktop billing screen with items and total"><rect x="16" y="14" width="168" height="124" rx="10" fill="var(--a1)"/><rect x="22" y="26" width="156" height="106" rx="5" fill="#fff"/><circle cx="28" cy="20" r="2.5" fill="#fff" opacity=".8"/><circle cx="37" cy="20" r="2.5" fill="#fff" opacity=".8"/><circle cx="46" cy="20" r="2.5" fill="#fff" opacity=".8"/><rect x="30" y="32" width="60" height="8" rx="4" fill="var(--a2)"/><rect x="30" y="46" width="140" height="10" rx="2" fill="#e6eaf2"/><rect x="34" y="49" width="46" height="4" rx="2" fill="#9aa6bb"/><rect x="104" y="49" width="14" height="4" rx="2" fill="#c3cbda"/><rect x="146" y="49" width="20" height="4" rx="2" fill="#9aa6bb"/><rect x="30" y="58" width="140" height="10" rx="2" fill="#f4f6fa"/><rect x="34" y="61" width="46" height="4" rx="2" fill="#9aa6bb"/><rect x="104" y="61" width="14" height="4" rx="2" fill="#c3cbda"/><rect x="146" y="61" width="20" height="4" rx="2" fill="#9aa6bb"/><rect x="30" y="70" width="140" height="10" rx="2" fill="#e6eaf2"/><rect x="34" y="73" width="46" height="4" rx="2" fill="#9aa6bb"/><rect x="104" y="73" width="14" height="4" rx="2" fill="#c3cbda"/><rect x="146" y="73" width="20" height="4" rx="2" fill="#9aa6bb"/><rect x="30" y="82" width="140" height="10" rx="2" fill="#f4f6fa"/><rect x="34" y="85" width="46" height="4" rx="2" fill="#9aa6bb"/><rect x="104" y="85" width="14" height="4" rx="2" fill="#c3cbda"/><rect x="146" y="85" width="20" height="4" rx="2" fill="#9aa6bb"/><rect x="104" y="100" width="66" height="26" rx="5" fill="var(--a1)"/><text x="110" y="111" font-size="7" fill="#fff" font-family="sans-serif">GST 18%</text><text x="110" y="121" font-size="9" font-weight="700" fill="#e9f56b" font-family="sans-serif">TOTAL</text><rect x="30" y="104" width="40" height="14" rx="7" fill="var(--a2)"/><rect x="76" y="104" width="20" height="14" rx="7" fill="#c3cbda"/><rect x="70" y="144" width="60" height="6" rx="3" fill="var(--a2)"/></svg>
 </article>
+
 <article class="pcard h2">
 <div class="ptext">
 <h3>Dealer App</h3><p class="platform">Web and mobile application</p>
@@ -232,6 +233,7 @@ nav{gap:14px}
 </div>
 <svg class="art" viewBox="0 0 200 160" role="img" aria-label="Dealer app order list"><rect x="62" y="8" width="76" height="144" rx="12" fill="var(--a1)"/><rect x="68" y="18" width="64" height="124" rx="6" fill="#fff"/><rect x="74" y="26" width="52" height="8" rx="4" fill="var(--a2)"/><rect x="74" y="40" width="52" height="22" rx="4" fill="#e6eaf2"/><rect x="79" y="45" width="26" height="3" rx="1.5" fill="#9aa6bb"/><rect x="79" y="52" width="18" height="3" rx="1.5" fill="#c3cbda"/><circle cx="117" cy="51" r="6" fill="var(--a2)"/><path d="M114 51 l2 2 l4 -4" stroke="#fff" stroke-width="1.6" fill="none"/><rect x="74" y="66" width="52" height="22" rx="4" fill="#e6eaf2"/><rect x="79" y="71" width="26" height="3" rx="1.5" fill="#9aa6bb"/><rect x="79" y="78" width="18" height="3" rx="1.5" fill="#c3cbda"/><circle cx="117" cy="77" r="6" fill="var(--a2)"/><path d="M114 77 l2 2 l4 -4" stroke="#fff" stroke-width="1.6" fill="none"/><rect x="74" y="92" width="52" height="22" rx="4" fill="#e6eaf2"/><rect x="79" y="97" width="26" height="3" rx="1.5" fill="#9aa6bb"/><rect x="79" y="104" width="18" height="3" rx="1.5" fill="#c3cbda"/><circle cx="117" cy="103" r="6" fill="#e9f56b"/><path d="M114 103 l2 2 l4 -4" stroke="#fff" stroke-width="1.6" fill="none"/><rect x="74" y="120" width="52" height="14" rx="7" fill="var(--a1)"/><rect x="16" y="40" width="40" height="40" rx="8" fill="var(--a2)"/><path d="M26 66 l8 -16 l8 16 z M30 66 v8 h8 v-8" fill="#fff" opacity=".9"/><rect x="146" y="90" width="40" height="30" rx="6" fill="var(--a2)"/><rect x="153" y="98" width="26" height="4" rx="2" fill="#fff"/><rect x="153" y="107" width="18" height="4" rx="2" fill="#fff" opacity=".7"/></svg>
 </article>
+
 <article class="pcard h0">
 <div class="ptext">
 <h3>Dream Plots</h3><p class="platform">Real estate web application</p>
@@ -239,8 +241,9 @@ nav{gap:14px}
 <div class="tags"><span class="tag">300+ Test Cases</span><span class="tag">Search and Filters</span><span class="tag">Dashboards</span><span class="tag">Cross-Browser Testing</span><span class="tag">Regression Testing</span><span class="tag" hidden>Defect Tracking</span><button class="tagmore" type="button">+1 more</button></div>
 <details><summary class="pbtn">View Project Details</summary><ul><li>Tested property listing, search and booking workflows end to end.</li><li>Designed and ran 300+ test cases for login, filters and dashboards.</li><li>Tracked defects with severity, priority and steps.</li><li>Ran regression and cross-browser tests for stability.</li></ul></details>
 </div>
-<svg class="art" viewBox="0 0 200 160" role="img" aria-label="Real estate site with plots and map pin"><rect x="14" y="12" width="172" height="130" rx="10" fill="var(--a1)"/><rect x="20" y="24" width="160" height="112" rx="5" fill="#fff"/><circle cx="26" cy="18" r="2.5" fill="#fff" opacity=".8"/><circle cx="35" cy="18" r="2.5" fill="#fff" opacity=".8"/><rect x="30" y="32" width="100" height="10" rx="5" fill="#e6eaf2"/><rect x="136" y="32" width="34" height="10" rx="5" fill="var(--a2)"/><path d="M30 68 l22 -18 l22 18 z" fill="var(--a1)"/><rect x="38" y="68" width="28" height="0" fill="none"/><rect x="82" y="52" width="88" height="5" rx="2.5" fill="#9aa6bb"/><rect x="82" y="62" width="60" height="4" rx="2" fill="#c3cbda"/><rect x="30" y="76" width="30" height="22" rx="3" fill="var(--a2)"/><rect x="66" y="76" width="30" height="22" rx="3" fill="#e6eaf2"/><rect x="102" y="76" width="30" height="22" rx="3" fill="#e6eaf2"/><rect x="138" y="76" width="30" height="22" rx="3" fill="var(--a2)"/><rect x="30" y="102" width="30" height="22" rx="3" fill="#e6eaf2"/><rect x="66" y="102" width="30" height="22" rx="3" fill="var(--a2)"/><rect x="102" y="102" width="30" height="22" rx="3" fill="#e6eaf2"/><rect x="138" y="102" width="30" height="22" rx="3" fill="#e6eaf2"/><path d="M168 52 a8 8 0 1 1 -0.01 0 l0 0 l-8 -16" fill="none"/></svg>
+<svg class="art" viewBox="0 0 200 160" role="img" aria-label="Real estate site with plots and map pin"><rect x="14" y="12" width="172" height="130" rx="10" fill="var(--a1)"/><rect x="20" y="24" width="160" height="112" rx="5" fill="#fff"/><circle cx="26" cy="18" r="2.5" fill="#fff" opacity=".8"/><circle cx="35" cy="18" r="2.5" fill="#fff" opacity=".8"/><rect x="30" y="32" width="100" height="10" rx="5" fill="#e6eaf2"/><rect x="136" y="32" width="34" height="10" rx="5" fill="var(--a2)"/><path d="M30 68 l22 -18 l22 18 z" fill="var(--a1)"/><rect x="82" y="52" width="88" height="5" rx="2.5" fill="#9aa6bb"/><rect x="82" y="62" width="60" height="4" rx="2" fill="#c3cbda"/><rect x="30" y="76" width="30" height="22" rx="3" fill="var(--a2)"/><rect x="66" y="76" width="30" height="22" rx="3" fill="#e6eaf2"/><rect x="102" y="76" width="30" height="22" rx="3" fill="#e6eaf2"/><rect x="138" y="76" width="30" height="22" rx="3" fill="var(--a2)"/><rect x="30" y="102" width="30" height="22" rx="3" fill="#e6eaf2"/><rect x="66" y="102" width="30" height="22" rx="3" fill="var(--a2)"/><rect x="102" y="102" width="30" height="22" rx="3" fill="#e6eaf2"/><rect x="138" y="102" width="30" height="22" rx="3" fill="#e6eaf2"/></svg>
 </article>
+
 <article class="pcard h1">
 <div class="ptext">
 <h3>Bible Audiobook App</h3><p class="platform">Android mobile application</p>
@@ -250,6 +253,7 @@ nav{gap:14px}
 </div>
 <svg class="art" viewBox="0 0 200 160" role="img" aria-label="Audiobook app with player"><rect x="62" y="8" width="76" height="144" rx="12" fill="var(--a1)"/><rect x="68" y="18" width="64" height="124" rx="6" fill="#fff"/><rect x="82" y="26" width="36" height="46" rx="4" fill="var(--a1)"/><rect x="87" y="32" width="26" height="3" rx="1.5" fill="#e9f56b"/><rect x="87" y="39" width="18" height="3" rx="1.5" fill="#fff" opacity=".7"/><path d="M100 48 v16 M93 55 h14" stroke="#fff" stroke-width="2.4"/><rect x="76" y="82" width="48" height="4" rx="2" fill="#e6eaf2"/><rect x="76" y="82" width="20" height="4" rx="2" fill="var(--a2)"/><circle cx="100" cy="112" r="13" fill="var(--a2)"/><path d="M96 105 l11 7 l-11 7 z" fill="#fff"/><rect x="76" y="132" width="14" height="3" rx="1.5" fill="#c3cbda"/><rect x="110" y="132" width="14" height="3" rx="1.5" fill="#c3cbda"/><path d="M22 90 a20 20 0 0 1 40 0" stroke="var(--a2)" stroke-width="5" fill="none"/><rect x="18" y="88" width="9" height="16" rx="4" fill="var(--a2)"/><rect x="57" y="88" width="9" height="16" rx="4" fill="var(--a2)"/></svg>
 </article>
+
 <article class="pcard h2">
 <div class="ptext">
 <h3>Login Authentication System</h3><p class="platform">Test design and execution</p>
@@ -259,6 +263,7 @@ nav{gap:14px}
 </div>
 <svg class="art" viewBox="0 0 200 160" role="img" aria-label="Login screen with lock and fields"><rect x="62" y="8" width="76" height="144" rx="12" fill="var(--a1)"/><rect x="68" y="18" width="64" height="124" rx="6" fill="#fff"/><circle cx="100" cy="42" r="12" fill="var(--a2)"/><rect x="94" y="41" width="12" height="9" rx="2" fill="#fff"/><path d="M96 41 v-3 a4 4 0 0 1 8 0 v3" stroke="#fff" stroke-width="2" fill="none"/><rect x="76" y="66" width="48" height="12" rx="4" fill="#e6eaf2"/><circle cx="83" cy="72" r="2.5" fill="#9aa6bb"/><rect x="76" y="84" width="48" height="12" rx="4" fill="#e6eaf2"/><rect x="82" y="88" width="24" height="4" rx="2" fill="#9aa6bb"/><rect x="76" y="104" width="48" height="14" rx="7" fill="var(--a1)"/><rect x="86" y="125" width="28" height="3" rx="1.5" fill="#c3cbda"/><circle cx="34" cy="62" r="14" fill="var(--a2)"/><path d="M28 62 l5 5 l9 -10" stroke="#fff" stroke-width="3" fill="none"/><circle cx="168" cy="98" r="14" fill="#e9f56b"/><path d="M162 92 l12 12 M174 92 l-12 12" stroke="var(--a1)" stroke-width="3"/></svg>
 </article>
+
 </div>
 </section>
 
@@ -281,6 +286,7 @@ nav{gap:14px}
 </div>
 </div>
 </footer>
+
 <script>
 (function(){var r=document.documentElement,b=document.getElementById('theme'),h=document.querySelector('header'),mq=window.matchMedia('(prefers-color-scheme: dark)');
 function isDark(){return r.dataset.theme?r.dataset.theme==='dark':mq.matches}
